@@ -97,6 +97,46 @@ function canUseCloudContainer(): boolean {
   return Boolean(env && service && typeof wx !== 'undefined' && typeof wx.cloud?.callContainer === 'function')
 }
 
+function buildRequestHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    'content-type': 'application/json',
+  }
+
+  if (authState.session?.token) {
+    headers.Authorization = `Bearer ${authState.session.token}`
+  }
+
+  return headers
+}
+
+function wechatLogin(): Promise<WechatMiniprogram.LoginSuccessCallbackResult> {
+  return new Promise((resolve, reject) => {
+    if (typeof wx === 'undefined' || typeof wx.login !== 'function') {
+      reject(new Error('当前环境不支持 wx.login'))
+      return
+    }
+
+    wx.login({
+      success: resolve,
+      fail: reject,
+    })
+  })
+}
+
+function wechatCheckSession(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof wx === 'undefined' || typeof wx.checkSession !== 'function') {
+      reject(new Error('当前环境不支持 wx.checkSession'))
+      return
+    }
+
+    wx.checkSession({
+      success: () => resolve(),
+      fail: reject,
+    })
+  })
+}
+
 function tryParseJson<T>(value: unknown): T | unknown {
   if (typeof value !== 'string') {
     return value
@@ -181,8 +221,7 @@ async function postJson<T>(path: string, data: Record<string, unknown>): Promise
         path: normalizePath(path),
         header: {
           'X-WX-SERVICE': cloud.service!,
-          'content-type': 'application/json',
-          Authorization: authState.session?.token ? `Bearer ${authState.session.token}` : '',
+          ...buildRequestHeaders(),
         },
         method: 'POST',
         data,
@@ -213,10 +252,7 @@ async function postJson<T>(path: string, data: Record<string, unknown>): Promise
     url: `${baseUrl}${normalizedPath}`,
     method: 'POST',
     data,
-    header: {
-      'content-type': 'application/json',
-      Authorization: authState.session?.token ? `Bearer ${authState.session.token}` : '',
-    },
+    header: buildRequestHeaders(),
   })
 
   if (response.statusCode < 200 || response.statusCode >= 300 || !response.data) {
@@ -271,7 +307,7 @@ export const authRepository = {
 export async function ensureWechatSession(): Promise<AuthState> {
   if (authState.session) {
     try {
-      await Taro.checkSession()
+      await wechatCheckSession()
       return authRepository.getState()
     } catch {
       authRepository.clear()
@@ -285,7 +321,7 @@ export async function loginWithWechat(): Promise<AuthState> {
   let loginResult
 
   try {
-    loginResult = await Taro.login()
+    loginResult = await wechatLogin()
   } catch (error) {
     throw new Error(resolveRuntimeError(error, '微信登录启动失败'))
   }
