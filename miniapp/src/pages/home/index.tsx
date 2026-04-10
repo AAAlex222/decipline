@@ -5,7 +5,6 @@ import { HomeScreen, type HomeDayState, type HomeGroup } from '@/features/home'
 import {
   HOME_DAYS_COUNT,
   COLOR_OPTIONS,
-  bindWechatPhoneNumber,
   computeCycleProgress,
   ensureWechatSession,
   getDayValue,
@@ -133,35 +132,6 @@ export default function HomePage() {
     }
   }
 
-  async function handleWechatPhoneNumber(event: any) {
-    const phoneCode = event?.detail?.code
-    const errMsg = event?.detail?.errMsg as string | undefined
-
-    if (!phoneCode) {
-      if (errMsg && !errMsg.includes(':ok')) {
-        void Taro.showToast({
-          title: '你取消了手机号授权',
-          icon: 'none',
-        })
-      }
-      return
-    }
-
-    try {
-      await bindWechatPhoneNumber(phoneCode)
-      void Taro.showToast({
-        title: '手机号已绑定',
-        icon: 'success',
-      })
-    } catch (error) {
-      void Taro.showModal({
-        title: '手机号绑定未完成',
-        content: error instanceof Error ? error.message : '请稍后重试',
-        showCancel: false,
-      })
-    }
-  }
-
   return (
     <>
       <HomeScreen
@@ -202,8 +172,7 @@ export default function HomePage() {
       <HomeSettingsSheet
         open={settingsOpen}
         isLoggedIn={Boolean(authState.session)}
-        userLabel={authState.profile?.nickName ?? authState.session?.openId ?? '微信用户'}
-        phoneLabel={authState.session?.phoneNumber ? `手机号 ${authState.session.phoneNumber}` : '可继续补充手机号绑定'}
+        userLabel={formatUserLabel(authState.session?.openId, authState.profile?.nickName)}
         onClose={() => setSettingsOpen(false)}
         onTestCelebration={() => {
           setSettingsOpen(false)
@@ -218,7 +187,6 @@ export default function HomePage() {
             icon: 'success',
           })
         }}
-        onWechatPhoneNumber={handleWechatPhoneNumber}
       />
 
       <TodayCompletionCelebration
@@ -233,6 +201,22 @@ export default function HomePage() {
 }
 
 const WEEKDAY_LABELS = ['日', '一', '二', '三', '四', '五', '六']
+
+function formatUserLabel(openId?: string, nickName?: string): string {
+  if (nickName) {
+    return nickName
+  }
+
+  if (!openId) {
+    return '微信用户'
+  }
+
+  if (openId.length <= 10) {
+    return openId
+  }
+
+  return `${openId.slice(0, 4)}...${openId.slice(-4)}`
+}
 
 function resolveColorHex(colorToken: string): string {
   const color = COLOR_LOOKUP[colorToken]

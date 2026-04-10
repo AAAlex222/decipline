@@ -15,16 +15,6 @@ interface MiniappLoginResponse {
   profile?: AuthProfile
 }
 
-interface MiniappPhoneResponse {
-  token?: string
-  openId?: string
-  unionId?: string
-  phoneNumber?: string
-  expiresAt?: string
-  expiresIn?: number
-  profile?: AuthProfile
-}
-
 type AuthListener = (state: AuthState) => void
 
 const storage = resolveStorageAdapter()
@@ -102,16 +92,6 @@ function normalizePath(path: string): string {
   return `${basePath}${normalized}` || normalized
 }
 
-function buildContainerPaths(path: string): string[] {
-  const normalized = path.startsWith('/') ? path : `/${path}`
-  const paths = new Set<string>([
-    normalizePath(normalized),
-    normalized,
-  ])
-
-  return [...paths]
-}
-
 function canUseCloudContainer(): boolean {
   const { env, service } = getCloudContainerConfig()
   return Boolean(env && service && typeof wx !== 'undefined' && typeof wx.cloud?.callContainer === 'function')
@@ -161,20 +141,28 @@ function resolveErrorMessage(payload: any, fallback: string): string {
   return fallback
 }
 
-function resolveContainerErrorMessage(error: any, fallback: string): string {
+function resolveRuntimeError(error: unknown, fallback: string): string {
   if (!error) {
     return fallback
   }
 
-  if (typeof error === 'string' && error) {
-    return error
+  if (error instanceof Error) {
+    return error.message || fallback
+  }
+
+  if (typeof error === 'string') {
+    return error || fallback
   }
 
   if (typeof error === 'object') {
-    const errMsg = typeof error.errMsg === 'string' ? error.errMsg : ''
-    const message = typeof error.message === 'string' ? error.message : ''
-    const code = typeof error.errCode === 'number' ? `errCode=${error.errCode}` : ''
-    return [message, errMsg, code].filter(Boolean).join(' | ') || fallback
+    const maybeError = error as Record<string, unknown>
+    const parts = [
+      typeof maybeError.message === 'string' ? maybeError.message : '',
+      typeof maybeError.errMsg === 'string' ? maybeError.errMsg : '',
+      typeof maybeError.errCode === 'number' ? `errCode=${maybeError.errCode}` : '',
+    ].filter(Boolean)
+
+    return parts.join(' | ') || fallback
   }
 
   return fallback
@@ -183,79 +171,46 @@ function resolveContainerErrorMessage(error: any, fallback: string): string {
 async function postJson<T>(path: string, data: Record<string, unknown>): Promise<T> {
   if (canUseCloudContainer()) {
     const cloud = getCloudContainerConfig()
-    const containerPaths = buildContainerPaths(path)
-    const containerErrors: string[] = []
+    let response: any
 
-    for (const requestPath of containerPaths) {
-      try {
-        const response = await wx.cloud.callContainer({
-          config: {
-            env: cloud.env!,
-          },
-          path: requestPath,
-          header: {
-            'X-WX-SERVICE': cloud.service!,
-            'content-type': 'application/json',
-            Authorization: authState.session?.token ? `Bearer ${authState.session.token}` : '',
-          },
-          method: 'POST',
-          data,
-        })
-
-        const { statusCode, payload } = unwrapCloudContainerPayload<T>(response)
-        if (statusCode < 200 || statusCode >= 300) {
-          throw new Error(resolveErrorMessage(payload, `云托管请求失败，HTTP ${statusCode}`))
-        }
-
-        if (!payload) {
-          throw new Error('云托管没有返回可用数据')
-        }
-        return payload
-      } catch (error) {
-        containerErrors.push(`[${requestPath}] ${resolveContainerErrorMessage(error, '云托管请求失败')}`)
-      }
+    try {
+      response = await wx.cloud.callContainer({
+        config: {
+          env: cloud.env!,
+        },
+        path: normalizePath(path),
+        header: {
+          'X-WX-SERVICE': cloud.service!,
+          'content-type': 'application/json',
+          Authorization: authState.session?.token ? `Bearer ${authState.session.token}` : '',
+        },
+        method: 'POST',
+        data,
+      })
+    } catch (error) {
+      throw new Error(resolveRuntimeError(error, '云托管调用失败'))
     }
 
-    const fallbackUrl = getApiBaseUrl()
-    if (!fallbackUrl) {
-      throw new Error(containerErrors.join('；') || '云托管请求失败')
+    const { statusCode, payload } = unwrapCloudContainerPayload<T>(response)
+    if (statusCode < 200 || statusCode >= 300) {
+      throw new Error(resolveErrorMessage(payload, `云托管请求失败，HTTP ${statusCode}`))
     }
 
-    const requestPaths = containerPaths
-    const requestErrors: string[] = []
-
-    for (const requestPath of requestPaths) {
-      try {
-        const response = await Taro.request<T>({
-          url: `${fallbackUrl}${requestPath}`,
-          method: 'POST',
-          data,
-          header: {
-            'content-type': 'application/json',
-            Authorization: authState.session?.token ? `Bearer ${authState.session.token}` : '',
-          },
-        })
-
-        if (response.statusCode < 200 || response.statusCode >= 300 || !response.data) {
-          throw new Error(resolveErrorMessage(response.data, `服务端登录失败，HTTP ${response.statusCode}`))
-        }
-
-        return response.data
-      } catch (error) {
-        requestErrors.push(`[${requestPath}] ${resolveContainerErrorMessage(error, '直连请求失败')}`)
-      }
+    if (!payload) {
+      throw new Error('云托管没有返回可用数据')
     }
-
-    throw new Error([...containerErrors, ...requestErrors].join('；') || '微信登录请求失败')
+    return payload
   }
 
   const baseUrl = getApiBaseUrl()
+
   if (!baseUrl) {
-    throw new Error('请先配置 TARO_APP_CLOUD_ENV/TARO_APP_CLOUD_SERVICE，或配置 TARO_APP_API_BASE_URL')
+    throw new Error('请先在微信开发者工具启用云开发环境，或配置 TARO_APP_API_BASE_URL')
   }
 
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
   const response = await Taro.request<T>({
-    url: `${baseUrl}${normalizePath(path)}`,
+    url: `${baseUrl}${normalizedPath}`,
     method: 'POST',
     data,
     header: {
@@ -327,7 +282,13 @@ export async function ensureWechatSession(): Promise<AuthState> {
 }
 
 export async function loginWithWechat(): Promise<AuthState> {
-  const loginResult = await Taro.login()
+  let loginResult
+
+  try {
+    loginResult = await Taro.login()
+  } catch (error) {
+    throw new Error(resolveRuntimeError(error, '微信登录启动失败'))
+  }
 
   if (!loginResult.code) {
     throw new Error('微信没有返回可用的登录 code')
@@ -342,31 +303,6 @@ export async function loginWithWechat(): Promise<AuthState> {
   }
 
   return authRepository.saveSession(buildSession(payload), payload.profile ?? null)
-}
-
-export async function bindWechatPhoneNumber(phoneCode: string): Promise<AuthState> {
-  if (!phoneCode) {
-    throw new Error('缺少手机号授权 code')
-  }
-
-  const payload = await postJson<MiniappPhoneResponse>('/auth/wechat/miniapp/phone', {
-    code: phoneCode,
-  })
-
-  const nextSession = authState.session
-    ? buildSession({
-        token: payload.token ?? authState.session.token,
-        openId: payload.openId ?? authState.session.openId,
-        unionId: payload.unionId ?? authState.session.unionId,
-        phoneNumber: payload.phoneNumber ?? authState.session.phoneNumber,
-        expiresAt: payload.expiresAt ?? authState.session.expiresAt,
-      })
-    : null
-
-  return persist({
-    session: nextSession,
-    profile: payload.profile ? { ...(authState.profile ?? {}), ...payload.profile } : authState.profile,
-  })
 }
 
 export function useAuthState(): AuthState {
