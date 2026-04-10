@@ -14,6 +14,27 @@ dist-ssr
 .env
 .env.*
 
+# Build outputs and caches
+coverage
+.cache
+.temp
+.swc
+test-results
+playwright-report
+
+# Miniapp generated files
+miniapp/node_modules/
+miniapp/dist/
+miniapp/dist-h5/
+miniapp/dist-weapp/
+miniapp/test-results/
+miniapp/.temp/
+miniapp/.swc/
+
+# Keep examples, ignore local env files
+!*.env.example
+!miniapp/.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

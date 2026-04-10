@@ -1,0 +1,7 @@
+node_modules
+.git
+.DS_Store
+dist
+miniapp/dist-weapp
+miniapp/dist-h5
+server/node_modules
