@@ -1,0 +1,100 @@
+.row {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 14px 15px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.row:active {
+  transform: translateY(1px) scale(0.998);
+}
+
+.celebrationAnchor {
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+}
+
+.topLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBadge {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.textBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.name {
+  font-size: 18px;
+  line-height: 1.15;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.meta {
+  font-size: 15px;
+  line-height: 1.2;
+  color: rgba(29, 35, 39, 0.5);
+}
+
+.cycle {
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(29, 35, 39, 0.42);
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 4px 10px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.progressLine {
+  padding: 10px 0 12px;
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(29, 35, 39, 0.06);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.stripWrap {
+  margin-top: 2px;
+}

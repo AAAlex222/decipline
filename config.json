@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "src": "src/pages/Index.tsx"
+    }
+  ],
+  "components": [
+    { "name": "RingProgress", "src": "src/components/RingProgress.tsx" },
+    { "name": "HabitIcon", "src": "src/components/HabitIcon.tsx" },
+    { "name": "HabitItem", "src": "src/components/HabitItem.tsx" },
+    { "name": "WeekStrip", "src": "src/components/WeekStrip.tsx" },
+    { "name": "GroupSection", "src": "src/components/GroupSection.tsx" },
+    { "name": "AdjustPanel", "src": "src/components/AdjustPanel.tsx" },
+    { "name": "MonthCalendar", "src": "src/components/MonthCalendar.tsx" },
+    { "name": "CreateHabitModal", "src": "src/components/CreateHabitModal.tsx" },
+    { "name": "ManageGroupsModal", "src": "src/components/ManageGroupsModal.tsx" }
+  ]
+}

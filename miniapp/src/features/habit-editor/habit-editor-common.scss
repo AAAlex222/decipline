@@ -1,0 +1,19 @@
+.habit-editor__choice-grid,
+.habit-editor__weekday-grid,
+.habit-editor__pill-row {
+  display: grid;
+  gap: 12rpx;
+}
+
+.habit-editor__pill,
+.habit-editor__choice-chip,
+.habit-editor__weekday-chip {
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.habit-editor__pill:active,
+.habit-editor__choice-chip:active,
+.habit-editor__weekday-chip:active {
+  transform: translateY(1px) scale(0.97);
+  filter: saturate(1.05);
+}

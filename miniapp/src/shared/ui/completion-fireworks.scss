@@ -1,0 +1,243 @@
+.completion-fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.completion-fireworks__halo,
+.completion-fireworks__core,
+.completion-fireworks__spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+.completion-fireworks__halo {
+  width: 48rpx;
+  height: 48rpx;
+  margin-left: -24rpx;
+  margin-top: -24rpx;
+  border-radius: 999rpx;
+  opacity: 0;
+  filter: blur(2rpx);
+  box-shadow: 0 0 28rpx rgba(255, 255, 255, 0.28);
+  animation: completion-fireworks-halo 900ms ease-out forwards;
+}
+
+.completion-fireworks__core {
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: -5rpx;
+  margin-top: -5rpx;
+  border-radius: 999rpx;
+  opacity: 0;
+  animation: completion-fireworks-core 900ms ease-out forwards;
+}
+
+.completion-fireworks__spark {
+  width: 10rpx;
+  height: 3rpx;
+  margin-left: -5rpx;
+  margin-top: -1.5rpx;
+  border-radius: 999rpx;
+  opacity: 0;
+  box-shadow: 0 0 12rpx rgba(255, 255, 255, 0.32);
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+
+.completion-fireworks__spark--up {
+  animation-name: completion-fireworks-up;
+}
+
+.completion-fireworks__spark--up-right {
+  animation-name: completion-fireworks-up-right;
+}
+
+.completion-fireworks__spark--right {
+  animation-name: completion-fireworks-right;
+}
+
+.completion-fireworks__spark--down-right {
+  animation-name: completion-fireworks-down-right;
+}
+
+.completion-fireworks__spark--down {
+  animation-name: completion-fireworks-down;
+}
+
+.completion-fireworks__spark--down-left {
+  animation-name: completion-fireworks-down-left;
+}
+
+.completion-fireworks__spark--left {
+  animation-name: completion-fireworks-left;
+}
+
+.completion-fireworks__spark--up-left {
+  animation-name: completion-fireworks-up-left;
+}
+
+@keyframes completion-fireworks-halo {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-core {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.95;
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-up {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(0, -40rpx) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-up-right {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(28rpx, -28rpx) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-right {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(40rpx, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-down-right {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(28rpx, 28rpx) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-down {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(0, 40rpx) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-down-left {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(-28rpx, 28rpx) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-left {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(-40rpx, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-fireworks-up-left {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.25);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate(-28rpx, -28rpx) scale(1.1);
+    opacity: 0;
+  }
+}
