@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(230, 222, 211, 0.9);
+  box-shadow: 0 12px 28px rgba(41, 34, 24, 0.06);
+}
+
+.label {
+  font-size: 13px;
+  color: rgba(29, 35, 39, 0.56);
+}
+
+.selector,
+.input,
+.textarea,
+.photoBox {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(230, 222, 211, 1);
+}
+
+.selectorText,
+.photoText {
+  font-size: 14px;
+  color: #1d2327;
+}
+
+.input {
+  min-height: 48px;
+  font-size: 16px;
+  color: #1d2327;
+}
+
+.textarea {
+  min-height: 100px;
+  font-size: 15px;
+  color: #1d2327;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gridItem {
+  width: calc(50% - 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 20px;
+  background: rgba(29, 35, 39, 0.12);
+}
+
+.submitActive {
+  background: #f98b39;
+}
+
+.submitText {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}

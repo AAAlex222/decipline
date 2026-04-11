@@ -1,0 +1,68 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cellWrap {
+  min-width: 0;
+}
+
+.cell {
+  height: 58px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.cell:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.dayLabel {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(29, 35, 39, 0.66);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1;
+  color: #1d2327;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.partial {
+  opacity: 0.72;
+}
+
+.complete {
+  opacity: 0.96;
+}
+
+.disabled {
+  background: rgba(255, 255, 255, 0.18);
+  opacity: 0.4;
+}

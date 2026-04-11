@@ -1,0 +1,86 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(230, 222, 211, 0.9);
+  box-shadow: 0 12px 28px rgba(41, 34, 24, 0.06);
+}
+
+.progressHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow,
+.itemLabel,
+.templateType {
+  font-size: 12px;
+  color: rgba(29, 35, 39, 0.46);
+}
+
+.dayValue,
+.sectionTitle,
+.templateName {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #1d2327;
+}
+
+.intro,
+.itemText,
+.templateText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(29, 35, 39, 0.64);
+}
+
+.dayStrip {
+  display: flex;
+  gap: 10px;
+}
+
+.dayChip {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(29, 35, 39, 0.06);
+}
+
+.dayChipActive {
+  background: #f98b39;
+}
+
+.dayChipText {
+  font-size: 13px;
+  color: #1d2327;
+}
+
+.dayChipActive .dayChipText {
+  color: #fff;
+}
+
+.contentBlock,
+.templateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.templateList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

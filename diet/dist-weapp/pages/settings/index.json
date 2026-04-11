@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "本地配置",
+  "usingComponents": {
+    "comp": "../../comp"
+  }
+}

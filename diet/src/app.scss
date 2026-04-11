@@ -1,0 +1,81 @@
+:root {
+  --bg-page: #f7f4ee;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #f1ece2;
+  --text-primary: #1f1c17;
+  --text-secondary: #7f786f;
+  --text-tertiary: #b4aca3;
+  --border-soft: #e6ded3;
+  --shadow-soft: 0 12px 28px rgba(41, 34, 24, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-bg-strong: rgba(255, 255, 255, 0.38);
+  --glass-bg-dark: rgba(31, 28, 26, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.38);
+  --glass-border-dark: rgba(31, 28, 26, 0.12);
+  --glass-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  --glass-backdrop: blur(10px) saturate(120%);
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-card: 20px;
+  --radius-cell: 12px;
+  --font-xl: 32px;
+  --font-lg: 20px;
+  --font-md: 16px;
+  --font-sm: 14px;
+}
+
+page {
+  min-height: 100%;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+view,
+text,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  line-height: inherit;
+}
+
+button::after {
+  border: 0;
+}
+
+.glass-button {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+.glass-button--dark {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+}
+
+.glass-button--strong {
+  background: var(--glass-bg-strong);
+}

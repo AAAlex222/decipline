@@ -1,0 +1,71 @@
+.quick-adjuster {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.quick-adjuster__pill {
+  width: 100%;
+  min-height: 106rpx;
+  padding: 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.quick-adjuster__button {
+  min-width: 80rpx;
+  min-height: 80rpx;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  backdrop-filter: blur(8px) saturate(110%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.quick-adjuster__button:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+.quick-adjuster__button-text {
+  font-size: 70rpx;
+  line-height: 1;
+  color: #282420;
+  font-weight: 400;
+  font-family: inherit;
+}
+
+.quick-adjuster__input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.quick-adjuster__input {
+  min-width: 130rpx;
+  text-align: center;
+  font-size: 48rpx;
+  font-weight: 500;
+  color: #1f1c1a;
+  font-family: inherit;
+}
+
+.quick-adjuster__unit {
+  font-size: 30rpx;
+  color: #a39e99;
+  font-family: inherit;
+}

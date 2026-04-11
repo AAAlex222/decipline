@@ -1,0 +1,71 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 64px 20px 12px;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: rgba(29, 35, 39, 0.72);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.count:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.iconButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.iconButton:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}

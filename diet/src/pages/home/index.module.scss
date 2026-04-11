@@ -1,0 +1,310 @@
+.settingsPill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+}
+
+.settingsText {
+  font-size: 13px;
+  color: rgba(29, 35, 39, 0.7);
+}
+
+.summaryCard,
+.gridCard,
+.alertCard,
+.rankCard {
+  border-radius: 24px;
+  padding: 20px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(230, 222, 211, 0.94);
+  box-shadow: 0 12px 28px rgba(41, 34, 24, 0.06);
+}
+
+.summaryTop,
+.summaryMeta,
+.grid,
+.foodGrid,
+.barChart,
+.rankChart {
+  display: flex;
+  gap: 12px;
+}
+
+.summaryTop,
+.summaryMeta {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.alertCard {
+  background: rgba(255, 250, 244, 0.94);
+}
+
+.alertTitle,
+.summaryPlan,
+.gridTitle,
+.rankTitle,
+.bigValue {
+  display: block;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.alertTitle,
+.summaryPlan,
+.rankTitle {
+  font-size: 20px;
+}
+
+.alertText,
+.summaryText,
+.gridSubtitle,
+.cardNote,
+.warningLine,
+.rankFooter,
+.rankIndex,
+.axisText,
+.inlineButtonText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(29, 35, 39, 0.62);
+}
+
+.inlineButton {
+  margin-top: 14px;
+  align-self: flex-start;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(249, 139, 57, 0.12);
+  border: 1px solid rgba(249, 139, 57, 0.18);
+}
+
+.summaryDay {
+  display: block;
+  margin-top: 4px;
+  font-size: 32px;
+  line-height: 1.1;
+  color: #1d2327;
+}
+
+.summaryTag {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(230, 222, 211, 1);
+}
+
+.summaryTagText {
+  font-size: 13px;
+  color: #1d2327;
+}
+
+.summaryText,
+.grid,
+.rankChart {
+  margin-top: 16px;
+}
+
+.summaryActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 16px;
+}
+
+.primaryButton {
+  background: #f98b39;
+  box-shadow: 0 10px 18px rgba(249, 139, 57, 0.18);
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(230, 222, 211, 1);
+}
+
+.primaryButtonText,
+.secondaryButtonText {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.primaryButtonText {
+  color: #fff;
+}
+
+.secondaryButtonText {
+  color: #1d2327;
+}
+
+.grid {
+  flex-wrap: wrap;
+}
+
+.gridCard {
+  width: calc(50% - 6px);
+  min-height: 172px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.gridTitle {
+  font-size: 18px;
+}
+
+.gridSubtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.bigValue {
+  margin-top: 16px;
+  font-size: 32px;
+}
+
+.cardNote {
+  margin-top: 10px;
+}
+
+.lineChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  margin-top: 22px;
+  min-height: 88px;
+}
+
+.linePointWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.linePoint {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #f98b39;
+  box-shadow: 0 4px 8px rgba(249, 139, 57, 0.22);
+}
+
+.linePointUp {
+  transform: translateY(-8px);
+}
+
+.linePointDown {
+  transform: translateY(10px);
+}
+
+.lineConnector {
+  width: 24px;
+  height: 2px;
+  background: rgba(249, 139, 57, 0.5);
+  margin: 12px 0 8px;
+}
+
+.lineConnectorUp {
+  transform: rotate(-18deg);
+}
+
+.lineConnectorDown {
+  transform: rotate(18deg);
+}
+
+.foodGrid {
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.foodChip {
+  width: calc(50% - 6px);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(230, 222, 211, 1);
+}
+
+.foodChipText {
+  font-size: 16px;
+  color: #1d2327;
+}
+
+.barChart {
+  align-items: flex-end;
+  margin-top: 16px;
+  min-height: 104px;
+}
+
+.barWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barTrack {
+  width: 100%;
+  max-width: 22px;
+  height: 86px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.barFill {
+  width: 100%;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, rgba(249, 139, 57, 0.96), rgba(244, 181, 116, 0.68));
+}
+
+.warningLine {
+  margin-top: 12px;
+}
+
+.rankCard {
+  min-height: 180px;
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.98), rgba(248, 239, 226, 0.96));
+}
+
+.rankChart {
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 100px;
+}
+
+.rankItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rankBarWrap {
+  width: 100%;
+  max-width: 26px;
+  min-height: 82px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.rankBar {
+  width: 100%;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, rgba(249, 139, 57, 0.92), rgba(244, 181, 116, 0.6));
+}

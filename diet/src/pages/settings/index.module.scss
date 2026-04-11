@@ -1,0 +1,78 @@
+.page {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 0px) 16px 36px;
+  background:
+    radial-gradient(circle at top left, rgba(240, 138, 61, 0.08), transparent 32%),
+    radial-gradient(circle at top right, rgba(73, 107, 243, 0.08), transparent 24%),
+    #f7f4ee;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px 4px 18px;
+}
+
+.title {
+  font-size: 30px;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.subtitle,
+.label {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(29, 35, 39, 0.58);
+}
+
+.card,
+.templateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(230, 222, 211, 0.9);
+  box-shadow: 0 12px 28px rgba(41, 34, 24, 0.06);
+}
+
+.sectionTitle,
+.templateName {
+  font-size: 20px;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(230, 222, 211, 1);
+  font-size: 15px;
+  color: #1d2327;
+}
+
+.textarea {
+  min-height: 96px;
+}
+
+.footerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 20px;
+  background: rgba(29, 35, 39, 0.82);
+}
+
+.footerButtonText {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}

@@ -20,6 +20,7 @@ type AuthListener = (state: AuthState) => void
 const storage = resolveStorageAdapter()
 const listeners = new Set<AuthListener>()
 let authState = loadAuthState(storage)
+const WECHAT_LOGIN_FUNCTION_NAME = 'wechatLogin'
 
 function parseJSON<T>(raw: string | null, fallback: T): T {
   if (!raw) return fallback
@@ -95,6 +96,72 @@ function normalizePath(path: string): string {
 function canUseCloudContainer(): boolean {
   const { env, service } = getCloudContainerConfig()
   return Boolean(env && service && typeof wx !== 'undefined' && typeof wx.cloud?.callContainer === 'function')
+}
+
+function canUseCloudFunction(): boolean {
+  return typeof wx !== 'undefined' && typeof wx.cloud?.callFunction === 'function'
+}
+
+function getSDKVersion(): string {
+  if (typeof wx === 'undefined' || typeof wx.getSystemInfoSync !== 'function') {
+    return ''
+  }
+
+  try {
+    return wx.getSystemInfoSync().SDKVersion || ''
+  } catch {
+    return ''
+  }
+}
+
+function compareVersion(left: string, right: string): number {
+  const leftParts = left.split('.').map((part) => Number(part) || 0)
+  const rightParts = right.split('.').map((part) => Number(part) || 0)
+  const length = Math.max(leftParts.length, rightParts.length)
+
+  for (let index = 0; index < length; index += 1) {
+    const diff = (leftParts[index] ?? 0) - (rightParts[index] ?? 0)
+    if (diff !== 0) {
+      return diff > 0 ? 1 : -1
+    }
+  }
+
+  return 0
+}
+
+function getCloudDiagnostics() {
+  const cloud = getCloudContainerConfig()
+  const sdkVersion = getSDKVersion()
+  const hasCallContainer = typeof wx !== 'undefined' && typeof wx.cloud?.callContainer === 'function'
+  const hasCallFunction = typeof wx !== 'undefined' && typeof wx.cloud?.callFunction === 'function'
+  const hasInit = typeof wx !== 'undefined' && typeof wx.cloud?.init === 'function'
+
+  return [
+    `SDKVersion=${sdkVersion || 'unknown'}`,
+    `callContainer=${hasCallContainer ? 'yes' : 'no'}`,
+    `callFunction=${hasCallFunction ? 'yes' : 'no'}`,
+    `cloudInit=${hasInit ? 'yes' : 'no'}`,
+    `env=${cloud.env || 'missing'}`,
+    `service=${cloud.service || 'missing'}`,
+    `basePath=${cloud.basePath || 'missing'}`,
+  ].join(', ')
+}
+
+function assertCloudContainerSupported() {
+  const cloud = getCloudContainerConfig()
+
+  if (!cloud.env || !cloud.service) {
+    return
+  }
+
+  const sdkVersion = getSDKVersion()
+  if (sdkVersion && compareVersion(sdkVersion, '2.23.0') < 0) {
+    throw new Error(`当前小程序基础库版本为 ${sdkVersion}，低于云托管调用要求的 2.23.0，请在微信公众平台把最低基础库版本设置为 2.23.0 以上，并升级真机微信后重试`)
+  }
+
+  if (typeof wx === 'undefined' || typeof wx.cloud?.callContainer !== 'function') {
+    throw new Error('当前环境不支持 wx.cloud.callContainer，请确认已启用云开发能力并使用支持云托管调用的基础库')
+  }
 }
 
 function buildRequestHeaders(): Record<string, string> {
@@ -208,12 +275,54 @@ function resolveRuntimeError(error: unknown, fallback: string): string {
   return fallback
 }
 
+function unwrapCloudFunctionResult<T>(response: any): T {
+  const result = response?.result
+  const parsed = tryParseJson<T>(result)
+
+  if (parsed && typeof parsed === 'object' && 'body' in (parsed as Record<string, unknown>)) {
+    return tryParseJson<T>((parsed as { body?: unknown }).body) as T
+  }
+
+  return parsed as T
+}
+
+async function loginWithCloudFunction(): Promise<MiniappLoginResponse> {
+  if (!canUseCloudFunction()) {
+    throw new Error(`当前环境不支持 wx.cloud.callFunction；${getCloudDiagnostics()}`)
+  }
+
+  let response: any
+
+  try {
+    response = await wx.cloud.callFunction({
+      name: WECHAT_LOGIN_FUNCTION_NAME,
+      data: {
+        action: 'login',
+      },
+    })
+  } catch (error) {
+    throw new Error(`云函数登录失败：${resolveRuntimeError(error, 'unknown')}; ${getCloudDiagnostics()}`)
+  }
+
+  const payload = unwrapCloudFunctionResult<MiniappLoginResponse & { message?: string }>(response)
+  if (!payload || typeof payload !== 'object') {
+    throw new Error(`云函数没有返回可用数据；${getCloudDiagnostics()}`)
+  }
+
+  if ('message' in payload && typeof payload.message === 'string' && !('token' in payload)) {
+    throw new Error(payload.message)
+  }
+
+  return payload
+}
+
 async function postJson<T>(path: string, data: Record<string, unknown>): Promise<T> {
   if (canUseCloudContainer()) {
     const cloud = getCloudContainerConfig()
     let response: any
 
     try {
+      assertCloudContainerSupported()
       response = await wx.cloud.callContainer({
         config: {
           env: cloud.env!,
@@ -227,7 +336,7 @@ async function postJson<T>(path: string, data: Record<string, unknown>): Promise
         data,
       })
     } catch (error) {
-      throw new Error(resolveRuntimeError(error, '云托管调用失败'))
+      throw new Error(`云托管调用失败：${resolveRuntimeError(error, 'unknown')}; ${getCloudDiagnostics()}`)
     }
 
     const { statusCode, payload } = unwrapCloudContainerPayload<T>(response)
@@ -305,34 +414,31 @@ export const authRepository = {
 }
 
 export async function ensureWechatSession(): Promise<AuthState> {
-  if (authState.session) {
-    try {
-      await wechatCheckSession()
-      return authRepository.getState()
-    } catch {
-      authRepository.clear()
-    }
-  }
-
   return loginWithWechat()
 }
 
 export async function loginWithWechat(): Promise<AuthState> {
-  let loginResult
+  let payload: MiniappLoginResponse
 
-  try {
-    loginResult = await wechatLogin()
-  } catch (error) {
-    throw new Error(resolveRuntimeError(error, '微信登录启动失败'))
+  if (canUseCloudFunction()) {
+    payload = await loginWithCloudFunction()
+  } else {
+    let loginResult
+
+    try {
+      loginResult = await wechatLogin()
+    } catch (error) {
+      throw new Error(resolveRuntimeError(error, '微信登录启动失败'))
+    }
+
+    if (!loginResult.code) {
+      throw new Error('微信没有返回可用的登录 code')
+    }
+
+    payload = await postJson<MiniappLoginResponse>('/auth/wechat/miniapp/login', {
+      code: loginResult.code,
+    })
   }
-
-  if (!loginResult.code) {
-    throw new Error('微信没有返回可用的登录 code')
-  }
-
-  const payload = await postJson<MiniappLoginResponse>('/auth/wechat/miniapp/login', {
-    code: loginResult.code,
-  })
 
   if (!payload.token) {
     throw new Error('服务端缺少 token，无法建立登录态')

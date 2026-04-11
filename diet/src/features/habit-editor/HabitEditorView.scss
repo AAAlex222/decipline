@@ -1,0 +1,384 @@
+.habit-editor {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fffaf4 0%, #f4eee7 100%);
+  padding: 24rpx 24rpx 180rpx;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 24rpx);
+  box-sizing: border-box;
+}
+
+.habit-editor__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__topbar-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.habit-editor__topbar-btn--back {
+  width: 82rpx;
+  height: 82rpx;
+}
+
+.habit-editor__topbar-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.habit-editor__topbar-btn--primary {
+  background: rgba(31, 28, 26, 0.12);
+  border-color: rgba(31, 28, 26, 0.12);
+}
+
+.habit-editor__topbar-btn-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.habit-editor__topbar-btn-icon--light {
+  width: 18px;
+  height: 18px;
+}
+
+.habit-editor__preview-card,
+.habit-editor__section {
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 24rpx;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.habit-editor__preview-card {
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__preview-line {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.habit-editor__preview-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.habit-editor__preview-icon-image {
+  width: 24px;
+  height: 24px;
+}
+
+.habit-editor__preview-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.habit-editor__preview-name {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #201d1a;
+}
+
+.habit-editor__section {
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #201d1a;
+}
+
+.habit-editor__field {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__field-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #342f2b;
+  line-height: 1.35;
+}
+
+.habit-editor__field-input {
+  min-height: 88rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #201d1a;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.habit-editor__two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.habit-editor__pill-row,
+.habit-editor__choice-grid,
+.habit-editor__weekday-grid {
+  display: grid;
+  gap: 12rpx;
+}
+
+.habit-editor__pill-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.habit-editor__choice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.habit-editor__weekday-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.habit-editor__pill,
+.habit-editor__choice-chip,
+.habit-editor__weekday-chip {
+  min-height: 76rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.habit-editor__pill:active,
+.habit-editor__choice-chip:active,
+.habit-editor__weekday-chip:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.habit-editor__pill.is-active,
+.habit-editor__choice-chip.is-active,
+.habit-editor__weekday-chip.is-active {
+  background: rgba(31, 28, 26, 0.12);
+  border-color: rgba(31, 28, 26, 0.12);
+}
+
+.habit-editor__pill-text,
+.habit-editor__choice-chip-text,
+.habit-editor__weekday-chip-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #201d1a;
+}
+
+.habit-editor__pill.is-active .habit-editor__pill-text,
+.habit-editor__choice-chip.is-active .habit-editor__choice-chip-text,
+.habit-editor__weekday-chip.is-active .habit-editor__weekday-chip-text {
+  color: #fff;
+}
+
+.habit-editor__choice-chip {
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.habit-editor__choice-chip-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.habit-editor__choice-chip.is-active .habit-editor__weekday-chip-text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.habit-editor__choice-chip--color {
+  align-items: flex-start;
+}
+
+.habit-editor__color-swatch {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 999rpx;
+  margin-bottom: 8rpx;
+}
+
+.habit-editor__group-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.habit-editor__group-create {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.habit-editor__group-create-input {
+  flex: 1;
+  min-height: 88rpx;
+  border-radius: 22rpx;
+  background: #f7f3ee;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #201d1a;
+}
+
+.habit-editor__group-create-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 999rpx;
+  background: rgba(31, 28, 26, 0.12);
+  border: 1px solid rgba(31, 28, 26, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.04);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.habit-editor__group-create-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.habit-editor__group-create-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.habit-editor__group-pill-box {
+  margin-top: 2rpx;
+}
+
+.habit-editor__group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.habit-editor__group-row {
+  min-height: 88rpx;
+  padding: 0 14rpx 0 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.habit-editor__group-row:active {
+  transform: translateY(1px) scale(0.998);
+}
+
+.habit-editor__group-row.is-active {
+  background: rgba(255, 247, 239, 0.42);
+  border-color: rgba(240, 138, 61, 0.24);
+}
+
+.habit-editor__group-row-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #201d1a;
+}
+
+.habit-editor__group-row-delete {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.habit-editor__group-row-delete:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.habit-editor__group-row-delete-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.habit-editor__reminder-row {
+  min-height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.habit-editor__picker {
+  min-height: 88rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6px 14px rgba(28, 20, 12, 0.03);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.habit-editor__picker-text {
+  font-size: 28rpx;
+  color: #201d1a;
+}
+
+.habit-editor__bottom-gap {
+  height: 84rpx;
+}

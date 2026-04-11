@@ -1,0 +1,41 @@
+.page {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 0px) 16px 110px;
+  background:
+    radial-gradient(circle at top left, rgba(240, 138, 61, 0.08), transparent 32%),
+    radial-gradient(circle at top right, rgba(73, 107, 243, 0.08), transparent 24%),
+    #f7f4ee;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 40px 4px 18px;
+}
+
+.headerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 30px;
+  line-height: 1.08;
+  color: #1d2327;
+  font-weight: 500;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(29, 35, 39, 0.58);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
