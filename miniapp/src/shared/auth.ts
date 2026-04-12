@@ -183,7 +183,6 @@ function isDevelopmentAuthFallbackEnabled(): boolean {
 }
 
 function createMockLoginResponse(loginCode: string): MiniappLoginResponse {
-  const now = new Date().toISOString()
   const token = `mock.${Date.now().toString(36)}.${Math.random().toString(36).slice(2)}`
 
   return {
