@@ -1,6 +1,5 @@
 {
   "miniprogramRoot": "dist-weapp/",
-  "cloudfunctionRoot": "cloudfunctions/",
   "projectname": "miniapp",
   "description": "Minimal habit tracker mini app",
   "appid": "wx9b03269194a74c62",
@@ -36,5 +35,6 @@
     "ignore": [],
     "include": []
   },
-  "editorSetting": {}
+  "editorSetting": {},
+  "libVersion": "3.15.2"
 }

@@ -60,9 +60,6 @@ export default defineConfig<'vite'>(async (merge) => {
     ],
     defineConstants: {
       'process.env.TARO_APP_API_BASE_URL': JSON.stringify(process.env.TARO_APP_API_BASE_URL ?? ''),
-      'process.env.TARO_APP_CLOUD_ENV': JSON.stringify(process.env.TARO_APP_CLOUD_ENV ?? ''),
-      'process.env.TARO_APP_CLOUD_SERVICE': JSON.stringify(process.env.TARO_APP_CLOUD_SERVICE ?? ''),
-      'process.env.TARO_APP_CLOUD_CONTAINER_BASE_PATH': JSON.stringify(process.env.TARO_APP_CLOUD_CONTAINER_BASE_PATH ?? ''),
     },
     copy: {
       patterns: [
